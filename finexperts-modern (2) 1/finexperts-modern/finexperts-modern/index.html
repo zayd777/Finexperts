@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fin Experts — Administratie, Advies & Belastingen</title>
+  <meta name="description" content="Fin Experts: administratie, strategisch advies en belastingen voor MKB en ZZP. Modern, duidelijk en persoonlijk." />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            display: ['Poppins', 'Inter', 'ui-sans-serif']
+          },
+          colors: {
+            brand: {50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'}
+          },
+          boxShadow: {
+            card: '0 12px 40px rgba(2, 12, 27, 0.18)',
+            glow: '0 0 40px rgba(6,182,212,0.25)'
+          },
+          backgroundImage: {
+            'mesh': 'radial-gradient(1000px 600px at 10% 10%, rgba(6,182,212,.15), transparent 60%), radial-gradient(800px 600px at 90% 0%, rgba(34,211,238,.12), transparent 60%)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="assets/js/main.js"></script>
+
+
+
+
+  <!-- Smooth scroll + fixed header offset -->
+<style>
+  html { scroll-behavior: smooth; }
+  /* Zorg dat anchors niet "onder" je fixed header verdwijnen */
+  section[id], [id]:where(section,div) { scroll-margin-top: 6rem; }
+
+  /* Basis reveal-animaties (fallback zonder GSAP) */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.is-visible{opacity:1;transform:none}
+  .reveal-up{transform:translateY(22px)}
+  .reveal-left{transform:translateX(-22px)}
+  .reveal-right{transform:translateX(22px)}
+  .reveal-scale{transform:scale(.96);transform-origin: 50% 60%}
+
+  /* Actieve nav-link (scrollspy) */
+  .nav-active{color: rgb(6 182 212) !important; text-underline-offset: 6px;}
+
+  /* Modals: zachte fade/scale */
+  .modal-panel-enter{opacity:0;transform:scale(.96)}
+  .modal-panel-enter.is-in{opacity:1;transform:scale(1);transition:opacity .25s ease, transform .25s ease}
+  .modal-backdrop-enter{opacity:0}
+  .modal-backdrop-enter.is-in{opacity:1;transition:opacity .25s ease}
+</style>
+
+<!-- GSAP + ScrollTrigger (voor rijke animaties) -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+</head>
+<body class="font-sans bg-slate-900 text-slate-50 selection:bg-brand-300 selection:text-slate-900">
+  <div class="fixed inset-0 -z-100 bg-mesh"></div>
+  <!-- HEADER -->
+<!-- HEADER -->
+<header class="fixed inset-x-0 top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <a href="#" class="flex items-center gap-3">
+      <img src="assets/img/Logo Transparency 1.png" alt="Fin Experts"
+           class="h-14 w-auto drop-shadow-[0_1px_4px_rgba(0,0,0,0.15)]">
+    </a>
+
+    <!-- LINKS desktop -->
+    <div class="hidden md:flex items-center gap-6 font-medium">
+      <a href="#stats" class="transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Inzicht</a>
+      <a href="#diensten" class="transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Diensten</a>
+      <a href="#over" class="transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Over</a>
+      <a href="#contact" class="transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Contact</a>
+
+      <!-- CTA-knop -->
+      <a href="#contact"
+         class="ml-2 inline-flex items-center justify-center rounded-xl px-4 py-2 font-semibold shadow transition hover:opacity-90"
+         style="background-color: rgb(34 211 238); color: white;">
+        Plan kennismaking
+      </a>
+    </div>
+
+    <!-- HAMBURGER (zwart icoon) -->
+    <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Menu">
+      <svg class="w-7 h-7 text-black" viewBox="0 0 24 24" fill="none" stroke="black">
+        <path stroke-linecap="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- dunne lijn in hetzelfde blauw -->
+  <div class="h-[1.5px] w-full" style="background: linear-gradient(to right, transparent, rgb(34 211 238), transparent);"></div>
+
+  <!-- MOBIEL MENU -->
+  <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 space-y-2">
+      <a href="#stats" class="block py-2 font-medium transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Inzicht</a>
+      <a href="#diensten" class="block py-2 font-medium transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Diensten</a>
+      <a href="#over" class="block py-2 font-medium transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Over</a>
+      <a href="#contact" class="block py-2 font-medium transition hover:opacity-80"
+         style="color: rgb(34 211 238);">Contact</a>
+      <a href="#contact"
+         class="inline-flex items-center justify-center rounded-xl px-4 py-2 font-semibold w-full transition hover:opacity-90"
+         style="background-color: rgb(34 211 238); color: white;">
+        Plan kennismaking
+      </a>
+    </div>
+  </div>
+</header>
+
+
+
+<!-- HERO -->
+<section class="relative h-[90vh] pt-16 flex items-center justify-center text-center text-white overflow-hidden">
+
+  <!-- Achtergrondafbeelding -->
+  <img
+    src="assets/img/57e9244823782.jpeg"
+    alt="Financieel advies achtergrond"
+    class="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
+
+  <!-- Donkere overlay -->
+  <div class="absolute inset-0 -z-10 bg-slate-950/70"></div>
+
+  <!-- Inhoud -->
+  <div class="relative z-10 max-w-3xl px-4 sm:px-6 lg:px-8">
+    <p class="text-brand-300/90 text-sm sm:text-base tracking-wide uppercase mb-3">Jouw Financiële Partner</p>
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+      Jouw Betrouwbare Partner in <br>
+      <span class="text-brand-300">Financiële Deskundigheid</span>
+    </h1>
+    <p class="mt-5 text-slate-200 text-lg leading-relaxed">
+      Het administratiekantoor voor ondernemers die vanuit zowel financiële als mentale rust willen ondernemen.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#contact"
+         class="inline-flex items-center justify-center rounded-xl bg-brand-500 text-slate-900 px-6 py-3 font-semibold shadow-lg hover:bg-brand-400 transition">
+        Plan nu je afspraak
+      </a>
+      <a href="#diensten"
+         class="inline-flex items-center justify-center rounded-xl border border-white/20 text-white px-6 py-3 font-semibold hover:bg-white/10 transition">
+        Onze diensten
+      </a>
+    </div>
+  </div>
+
+  <!-- Gradient fade onderaan -->
+  <div class="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
+</section>
+
+
+
+  <!-- STATISTIEKEN -->
+  <section id="stats" class="py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 shadow-card">
+        <div class="grid sm:grid-cols-3 gap-6 text-center">
+          <div class="p-6 rounded-2xl bg-slate-800/50 border border-white/20">
+            <div class="text-4xl font-extrabold text-brand-300"><span class="counter" data-target="85">0</span>%</div>
+            <p class="mt-2 text-slate-300">Ondernemers ervaren meer rust door administratieve ontzorging.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-800/50 border border-white/20">
+            <div class="text-4xl font-extrabold text-brand-300"><span class="counter" data-target="62">0</span>%</div>
+            <p class="mt-2 text-slate-300">Maakt actief gebruik van belastingoptimalisatie.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-800/50 border border-white/20">
+            <div class="text-4xl font-extrabold text-brand-300"><span class="counter" data-target="78">0</span>%</div>
+            <p class="mt-2 text-slate-300">Heeft binnen 3 maanden beter financieel inzicht.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIENSTEN -->
+  <section id="diensten" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-brand-300/90 text-sm tracking-wide uppercase">Onze expertise</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Uitgebreide Financiële Diensten</h2>
+        <p class="mt-3 text-slate-300">Ontdek ons scala aan diensten, ontworpen voor het succes van uw onderneming.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-card">
+          <img src="assets/img/dienst-belasting.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500" />
+          <div class="relative p-6 md:p-7 lg:p-8">
+            <div class="text-5xl font-extrabold text-white/80">01.</div>
+            <h3 class="mt-4 text-2xl font-bold">Zorgeloos Belastingbeheer</h3>
+            <p class="mt-2 text-slate-200/95">Wij nemen met deskundig beheer uw belastingverplichtingen over. Dat betekent: alles in orde en u heeft weer rust in uw hoofd.</p>
+            <p class="mt-2 text-brand-200 font-medium">Uw voordeel: rust, zekerheid en maximale voordelen.</p>
+            <a href="#contact" class="inline-block mt-4 font-semibold text-brand-200 hover:underline">Meer info</a>
+          </div>
+        </article>
+        <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-card">
+          <img src="assets/img/dienst-advies.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500" />
+          <div class="relative p-6 md:p-7 lg:p-8">
+            <div class="text-5xl font-extrabold text-white/80">02.</div>
+            <h3 class="mt-4 text-2xl font-bold">Strategisch Advies</h3>
+            <p class="mt-2 text-slate-200/95">Strategisch advies om ervoor te zorgen dat jij als ondernemer de volgende stap kan zetten in je onderneming.</p>
+            <p class="mt-2 text-brand-200 font-medium">Uw voordeel: praktische, strategische inzichten waarmee u direct stappen zet.</p>
+            <a href="#contact" class="inline-block mt-4 font-semibold text-brand-200 hover:underline">Meer info</a>
+          </div>
+        </article>
+        <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-card">
+          <img src="assets/img/dienst-financien.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500" />
+          <div class="relative p-6 md:p-7 lg:p-8">
+            <div class="text-5xl font-extrabold text-white/80">03.</div>
+            <h3 class="mt-4 text-2xl font-bold">Administratie & Jaarrekening</h3>
+            <p class="mt-2 text-slate-200/95">Jouw financiën in orde, zowel privé als zakelijk. Facturen, salarissen en rapportages — professioneel geregeld.</p>
+            <p class="mt-2 text-brand-200 font-medium">Uw voordeel: inzicht in actuele cijfers en zekerheid dat alles correct en tijdig wordt verwerkt.</p>
+            <a href="#contact" class="inline-block mt-4 font-semibold text-brand-200 hover:underline">Meer info</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVER ONS -->
+  <section id="over" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold">Over Fin Experts</h2>
+        <p class="mt-4 text-slate-300 leading-relaxed">Twee compagnons met een gedeelde achtergrond in bedrijfseconomie en accountancy. Na ruim <strong>16 jaar ervaring</strong> bundelen wij onze kennis in Fin Experts — een administratiekantoor met focus op betrouwbaarheid, efficiëntie en inzicht.</p>
+        <ul class="mt-6 space-y-3 text-slate-300">
+          <li class="flex gap-3"><span class="text-brand-300">✔</span> Big‑Five ervaring: fiscaliteiten, jaarrekeningen & compliance</li>
+          <li class="flex gap-3"><span class="text-brand-300">✔</span> Projectcontrolling en financieel management</li>
+          <li class="flex gap-3"><span class="text-brand-300">✔</span> Strategisch meedenken over groei en optimalisatie</li>
+        </ul>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-brand-500/25 via-brand-400/10 to-transparent blur-2xl"></div>
+        <div class="relative rounded-3xl p-1 bg-gradient-to-b from-white/10 to-white/5 border border-white/10 shadow-glow">
+          <img src="assets/img/AdobeStock_489008861.jpeg" alt="" class="rounded-[20px] w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <!-- CONTACT -->
+<section id="contact" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr,520px] gap-12 items-start">
+
+    <!-- LINKERKANT: Tekst + knoppen -->
+    <div class="reveal reveal-up">
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+        Plan een kennismaking
+      </h2>
+      <p class="mt-3 text-slate-300">
+        Bel, WhatsApp of stuur een bericht via het formulier — we reageren snel.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <!-- ✅ WhatsApp -->
+        <a id="waBtn"
+           href="https://wa.me/31614746769?text=Hallo%20Fin%20Experts%2C%20ik%20wil%20graag%20een%20kennismaking%20plannen."
+           target="_blank" rel="noreferrer"
+           data-phone="31614746769"
+           class="inline-flex items-center justify-center rounded-xl bg-[#25D366] text-white px-6 py-3 font-semibold shadow hover:bg-[#1ebe5d] transition relative z-10 active:scale-[0.98] hover:shadow-lg">
+          WhatsApp ons
+        </a>
+
+        <!-- ✅ E-mail (fallback href + z-index) -->
+        <a id="emailBtn"
+           href="mailto:fin-experts@outlook.com?subject=Kennismaking&body=Hallo%20Fin%20Experts%2C%20ik%20wil%20graag%20meer%20informatie%20ontvangen."
+           data-to="info@finexperts.nl"
+           class="inline-flex items-center justify-center rounded-xl border border-white/15 text-white px-5 py-3 font-semibold hover:bg-white/10 transition relative z-10 active:scale-[0.98] hover:shadow-lg cursor-pointer select-none">
+          E-mail
+        </a>
+      </div>
+
+      <p class="mt-4 text-slate-400 text-sm">
+        * Vervang hierboven het telefoonnummer en e-mail door jullie echte gegevens.
+      </p>
+    </div>
+
+    <!-- RECHTERKANT: Compact formulierkaart -->
+    <form action="https://formspree.io/f/xnnooljd" method="POST"
+          class="reveal reveal-up rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 space-y-4 backdrop-blur-sm shadow-card lg:sticky lg:top-24">
+
+      <div>
+        <label class="block text-slate-200 text-sm mb-1">Naam</label>
+        <input required type="text" name="name"
+               class="w-full rounded-xl bg-slate-900/60 border border-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400"
+               placeholder="Uw naam" />
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-slate-200 text-sm mb-1">E-mail</label>
+          <input required type="email" name="email"
+                 class="w-full rounded-xl bg-slate-900/60 border border-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                 placeholder="uw@voorbeeld.nl" />
+        </div>
+        <div>
+          <label class="block text-slate-200 text-sm mb-1">Telefoon</label>
+          <input type="tel" name="phone"
+                 class="w-full rounded-xl bg-slate-900/60 border border-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                 placeholder="+31 6 12 34 56 78" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-slate-200 text-sm mb-1">Bericht</label>
+        <textarea required name="message" rows="4"
+                  class="w-full rounded-xl bg-slate-900/60 border border-white/10 px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                  placeholder="Vertel kort waar we je mee kunnen helpen..."></textarea>
+      </div>
+
+      <input type="hidden" name="_subject" value="Nieuw bericht via Fin Experts website" />
+
+      <!-- Knop: niet full width op desktop -->
+      <div class="pt-2">
+        <button type="submit"
+                class="inline-flex items-center justify-center rounded-xl bg-sky-500 text-white px-6 py-3 font-semibold shadow-card hover:bg-sky-400 transition w-full sm:w-auto">
+          Verstuur bericht
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<footer class="relative z-[60] border-t border-white/10 py-10" style="pointer-events:auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-sm">
+    <p>© <span id="year"></span> Fin Experts. Alle rechten voorbehouden.</p>
+
+    <div class="flex flex-wrap gap-4">
+      <button id="btnPrivacy" type="button" class="hover:text-white underline-offset-4 hover:underline">
+        Privacy
+      </button>
+      <button id="btnTerms" type="button" class="hover:text-white underline-offset-4 hover:underline">
+        Algemene voorwaarden
+      </button>
+      <a href="https://www.linkedin.com/company/jouw-bedrijf" target="_blank" rel="noopener noreferrer"
+         class="hover:text-white underline-offset-4 hover:underline">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========= Gecombineerde modal ========= -->
+<div id="policyModal"
+     class="modal fixed inset-0 z-[9999] hidden items-center justify-center"
+     role="dialog" aria-modal="true" aria-labelledby="policyTitle" tabindex="-1">
+
+
+  <!-- Backdrop (z-10) -->
+  <div class="modal-backdrop-enter absolute inset-0 z-10 bg-black/60" data-close-modal></div>
+
+
+  <!-- Panel wrapper (z-20) -->
+  <div class="relative z-20 mx-auto my-6 w-[92%] max-w-4xl" style="pointer-events:none"><!-- wrapper ignores clicks -->
+    <div class="modal-panel-enter pointer-events-auto rounded-2xl border border-white/10 bg-slate-900 text-slate-50 shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h3 id="policyTitle" class="text-xl font-semibold">Beleid</h3>
+        <button type="button" class="p-2 rounded-lg hover:bg-white/10" aria-label="Sluiten" data-close-modal>✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 pt-4">
+        <div role="tablist" aria-label="Beleid tabs" class="inline-flex rounded-xl border border-white/10 p-1 bg-white/5">
+          <button type="button" role="tab" class="policy-tab tab-active" data-tab="privacy" aria-selected="true">Privacy</button>
+          <button type="button" role="tab" class="policy-tab" data-tab="terms" aria-selected="false">Voorwaarden</button>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div class="max-h-[70vh] overflow-y-auto px-6 py-5">
+        <!-- PRIVACY -->
+        <section class="policy-panel" id="policy-privacy" role="tabpanel" aria-labelledby="privacy-tab">
+          <p class="text-slate-300 mb-4">Wij leggen uit welke persoonsgegevens we verzamelen, waarom en hoe we ze beveiligen.</p>
+
+          <div class="accordion">
+            <button type="button" class="acc-btn" aria-expanded="false">1. Verantwoordelijke</button>
+            <div class="acc-panel">
+              <p>Fin Experts, KvK-nr. 97548537, gevestigd te …, e-mail: <a href="mailto:fin-experts@outlook.com" class="text-brand-300 underline">fin-experts@outlook.com</a>.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">2. Welke gegevens</button>
+            <div class="acc-panel">
+              <ul class="list-disc pl-5 space-y-1 text-slate-300">
+                <li>Contactgegevens (naam, e-mail, telefoon) bij formulier/WhatsApp.</li>
+                <li>Factuur- en administratieve gegevens bij klanten.</li>
+                <li>Bezoekgegevens (geanonimiseerde analytics/cookies indien actief).</li>
+              </ul>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">3. Doelen & grondslagen</button>
+            <div class="acc-panel">
+              <ul class="list-disc pl-5 space-y-1 text-slate-300">
+                <li>Beantwoorden van aanvragen en uitvoeren van opdrachten (overeenkomst).</li>
+                <li>Wettelijke verplichtingen (bijv. fiscale bewaarplicht).</li>
+                <li>Verbeteren van dienstverlening (gerechtvaardigd belang).</li>
+              </ul>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">4. Bewaartermijn</button>
+            <div class="acc-panel">
+              <p>We bewaren gegevens niet langer dan noodzakelijk; fiscale gegevens tot 7 jaar.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">5. Delen met derden</button>
+            <div class="acc-panel">
+              <p>Alleen met verwerkers (hosting, Formspree) en met autoriteiten indien wettelijk vereist.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">6. Beveiliging</button>
+            <div class="acc-panel">
+              <p>Passende technische en organisatorische maatregelen; beperkte toegang; versleuteling waar passend.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">7. Jouw rechten</button>
+            <div class="acc-panel">
+              <p>Recht op inzage, rectificatie, beperking, dataportabiliteit en verwijdering. Mail ons voor verzoeken.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">8. Cookies</button>
+            <div class="acc-panel">
+              <p>Bij gebruik van cookies/analytics informeren we via een cookie-banner en -verklaring.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">9. Wijzigingen</button>
+            <div class="acc-panel">
+              <p>We kunnen dit beleid aanpassen. De laatste versie staat op deze website.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VOORWAARDEN -->
+        <section class="policy-panel hidden" id="policy-terms" role="tabpanel" aria-labelledby="terms-tab">
+          <p class="text-slate-300 mb-4">Algemene voorwaarden die gelden voor onze diensten en aanbiedingen.</p>
+
+          <div class="accordion">
+            <button type="button" class="acc-btn" aria-expanded="false">1. Toepasselijkheid</button>
+            <div class="acc-panel">
+              <p>Van toepassing op alle aanbiedingen, overeenkomsten en diensten van Fin Experts.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">2. Offerte & overeenkomst</button>
+            <div class="acc-panel">
+              <p>Offertes zijn vrijblijvend tot acceptatie. Een overeenkomst ontstaat na schriftelijke bevestiging of feitelijke uitvoering.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">3. Diensten & verplichtingen</button>
+            <div class="acc-panel">
+              <ul class="list-disc pl-5 space-y-1 text-slate-300">
+                <li>Wij voeren opdrachten zorgvuldig en volgens professionele standaarden uit.</li>
+                <li>Opdrachtgever verstrekt tijdig juiste en volledige informatie.</li>
+              </ul>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">4. Tarieven & betaling</button>
+            <div class="acc-panel">
+              <p>Betalingstermijn 14 dagen tenzij anders overeengekomen. Bij te late betaling kunnen rente en incassokosten gelden.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">5. Aansprakelijkheid</button>
+            <div class="acc-panel">
+              <p>Beperkt tot uitkering verzekering of — bij gebreke daarvan — tot factuurbedrag betreffende opdracht.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">6. Intellectuele eigendom</button>
+            <div class="acc-panel">
+              <p>Documenten/analyses/adviezen blijven ons IE, tenzij schriftelijk anders overeengekomen.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">7. Opzegging & beëindiging</button>
+            <div class="acc-panel">
+              <p>Schriftelijke opzegging met redelijke termijn, tenzij anders overeengekomen.</p>
+            </div>
+
+            <button type="button" class="acc-btn" aria-expanded="false">8. Toepasselijk recht</button>
+            <div class="acc-panel">
+              <p>Nederlands recht; bevoegde rechter in onze vestigingsplaats.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="px-6 py-4 border-t border-white/10 flex justify-end">
+        <button type="button" class="rounded-xl bg-white text-slate-900 px-4 py-2 font-semibold" data-close-modal>Sluiten</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .policy-tab{padding:.5rem 1rem;border-radius:.75rem;font-weight:700;color:#67e8f9}
+  .tab-active{background:rgba(6,182,212,.15);border:1px solid rgba(255,255,255,.12)}
+  .accordion{margin-top:1rem}
+  .acc-btn{width:100%;text-align:left;margin:.5rem 0;padding:.9rem 1rem;border:1px solid rgba(255,255,255,.12);
+    border-radius:.9rem;background:rgba(255,255,255,.03);font-weight:700;color:#e2e8f0}
+  .acc-btn:focus{outline:2px solid #22d3ee;outline-offset:2px}
+  .acc-panel{display:none;padding:1rem 1.1rem;border-left:3px solid rgba(34,211,238,.6);margin:.3rem 0 .8rem .2rem;color:#cbd5e1;background:rgba(255,255,255,.02);border-radius:.5rem}
+  .acc-panel.open{display:block}
+</style>
+
+<script>
+(() => {
+  if (window.__POLICY_WIRED__) return;
+  const start = () => {
+    if (window.__POLICY_WIRED__) return;
+    window.__POLICY_WIRED__ = true;
+
+    const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+
+    const modal = document.getElementById('policyModal');
+    const btnPrivacy = document.getElementById('btnPrivacy');
+    const btnTerms   = document.getElementById('btnTerms');
+    if (!modal) return;
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const hash = a.getAttribute('href');
+    if (!hash || hash.length <= 1) return;
+    if (a.closest('.modal')) return; // ✨ nooit smooth scrollen in modals
+    e.preventDefault();
+    smoothScrollTo(hash);
+    history.pushState(null, '', hash);
+  });
+});
+
+    function trapFocus(modalEl){
+      const f = modalEl.querySelectorAll('a,button,input,textarea,select,[tabindex]:not([tabindex="-1"])');
+      if(!f.length) return; const first=f[0], last=f[f.length-1];
+      modalEl.addEventListener('keydown', e=>{
+        if(e.key!=='Tab') return;
+        if(e.shiftKey && document.activeElement===first){e.preventDefault(); last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault(); first.focus();}
+      });
+    }
+    function openModal(tab='privacy'){
+      switchTab(tab);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('overflow-hidden');
+      modal.querySelector('.modal-panel-enter')?.classList.add('is-in');
+      modal.querySelector('.modal-backdrop-enter')?.classList.add('is-in');
+      trapFocus(modal);
+      (modal.querySelector('[data-close-modal]')||modal).focus();
+    }
+    function closeModal(){
+      modal.querySelector('.modal-panel-enter')?.classList.remove('is-in');
+      modal.querySelector('.modal-backdrop-enter')?.classList.remove('is-in');
+      setTimeout(()=>{
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden','true');
+        document.body.classList.remove('overflow-hidden');
+      },200);
+    }
+
+    btnPrivacy?.addEventListener('click', ()=> openModal('privacy'));
+    btnTerms?.addEventListener('click',   ()=> openModal('terms'));
+
+    modal.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeModal));
+    modal.addEventListener('click', (e)=>{ if (e.target === modal || e.target.dataset.closeModal !== undefined) closeModal(); });
+    window.addEventListener('keydown', (e)=>{ if (e.key==='Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    document.querySelectorAll('.policy-tab').forEach(btn=> btn.addEventListener('click', ()=> switchTab(btn.dataset.tab)));
+
+    document.querySelectorAll('.acc-btn').forEach(btn=>{
+      btn.setAttribute('type','button');
+      btn.addEventListener('click', ()=>{
+        const panel = btn.nextElementSibling;
+        const open = panel.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+  };
+
+  (document.readyState === 'loading')
+    ? document.addEventListener('DOMContentLoaded', start, { once:true })
+    : start();
+})();
+</script>
+
+
+
+</body>
+</html>
